@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- =========================
+       카카오톡 미리보기(OG) 설정
+       ========================= -->
+
+  <title>포도ST 사진인화주문</title>
+  <meta name="description" content="휴대폰 사진 OK · QR로 간편 접수 · 입금 확인 후 인화 시작" />
+
+  <!-- 🔴 여기를 네 GitHub Pages 주소로 교체 -->
+  <!-- 예: https://podo-studio.github.io/podo-print/ -->
+  <meta property="og:url" content="https://YOUR-GITHUB-PAGES-URL/" />
+  <meta property="og:image" content="https://YOUR-GITHUB-PAGES-URL/thumb.jpg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="포도ST 사진인화주문" />
+  <meta property="og:description" content="휴대폰 사진 OK · QR로 간편 접수 · 입금 확인 후 인화 시작" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --text:#0f172a;
+      --muted:#64748b;
+      --blue:#2563eb;
+      --sky:#0ea5e9;
+    }
+    body{
+      margin:0;
+      background:var(--bg);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,
+        "Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+      color:var(--text);
+    }
+    .wrap{max-width:900px;margin:0 auto;padding:18px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow:0 12px 30px rgba(0,0,0,.06);
+      overflow:hidden;
+    }
+    .hero{
+      padding:20px;
+      background:linear-gradient(135deg,#eff6ff,#ffffff);
+      border-bottom:1px solid var(--line);
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid #c7d2fe;
+      background:#fff;
+      font-size:12px;
+      font-weight:900;
+      color:#1e3a8a;
+    }
+    h1{margin:12px 0 6px;font-size:22px}
+    .sub{font-size:13px;color:var(--muted);line-height:1.5}
+
+    .body{padding:18px}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:720px){
+      .grid{grid-template-columns:1.2fr .8fr}
+    }
+
+    .box{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background:#fff;
+    }
+    .title{font-weight:900;font-size:14px;margin-bottom:6px}
+    .muted{font-size:12px;color:var(--muted);line-height:1.5}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+    .btn{
+      border:0;
+      border-radius:14px;
+      padding:14px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .btn.primary{background:var(--blue);color:#fff;width:100%}
+    .btn.sky{background:var(--sky);color:#fff}
+    .btn.outline{background:#fff;border:1px solid #cbd5e1}
+    .btn:active{transform:translateY(1px)}
+
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .linkText{font-size:12px;word-break:break-all;color:#334155}
+
+    a.tel{color:#1e40af;font-weight:900;text-decoration:none}
+
+    /* QR 모달 */
+    .modalBg{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      padding:16px;
+    }
+    .modal{
+      background:#fff;
+      width:min(520px,92vw);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 14px 40px rgba(0,0,0,.25);
+    }
+    .modalTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .qrWrap{display:flex;justify-content:center;margin-top:14px}
+    .qr{
+      width:260px;height:260px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px;
+      background:#fff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="hero">
+        <span class="badge">📷 포도ST 사진인화 접수</span>
+        <h1>포도ST 사진인화주문</h1>
+        <div class="sub">
+          휴대폰 사진 OK · 대량 업로드 가능<br>
+          <b>입금 확인 후 인화 작업을 시작합니다</b>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="grid">
+          <!-- 접수 -->
+          <div class="box">
+            <div class="title">✅ 바로 접수하기</div>
+            <div class="muted">아래 버튼을 누르면 사진인화 접수 페이지로 이동합니다.</div>
+
+            <button class="btn primary" onclick="goOrder()">
+              📌 사진인화 접수하기
+            </button>
+
+            <div class="row">
+              <button class="btn sky" onclick="copyLink()">🔗 링크 복사</button>
+              <button class="btn outline" onclick="openQr()">📷 QR 보기</button>
+            </div>
+
+            <div style="margin-top:10px">
+              <div class="muted">접수 링크</div>
+              <div id="linkText" class="linkText mono"></div>
+            </div>
+          </div>
+
+          <!-- 매장 / 결제 -->
+          <div class="box">
+            <div class="title">📍 매장 안내</div>
+            <div class="muted">
+              전남 순천시 봉화3길 22<br>
+              (왕조1동, 미래로소아과 위쪽 · 대림@203동 앞 대로변)<br>
+              전화: <a class="tel" href="tel:0617230039">723-0039</a>
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+
+            <div class="title">💳 계좌이체</div>
+            <div id="bankText" class="muted mono"></div>
+
+            <div class="row">
+              <button class="btn sky" onclick="copyBank()">계좌번호 복사</button>
+              <button class="btn outline" onclick="callStore()">전화하기</button>
+            </div>
+
+            <div class="muted" style="margin-top:10px">
+              입금자명은 <b>주문자명과 동일하게</b> 입력해 주세요.<br>
+              입금 확인 후 인화 작업을 시작합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR 모달 -->
+  <div id="qrBg" class="modalBg" onclick="closeQr(event)">
+    <div class="modal">
+      <div class="modalTop">
+        <div style="font-weight:900">📷 QR로 바로 접수</div>
+        <button class="btn outline" onclick="closeQr()">닫기</button>
+      </div>
+      <div class="qrWrap">
+        <img id="qrImg" class="qr" alt="QR">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 🔵 실제 사진인화 웹앱(exec) 주소
+    const EXEC_URL =
+      "https://script.google.com/macros/s/AKfycbxZXtPllacFIlN8I4b7zJIT-r6gj76eHuWbCYd8DTZdaynRgld6c6cKVAUxYP0LJmL5JQ/exec";
+
+    const BANK_TEXT = "카카오뱅크 3333-02-5141822 (최재영)";
+    const STORE_TEL = "0617230039";
+
+    window.onload = () => {
+      document.getElementById("linkText").textContent = EXEC_URL;
+      document.getElementById("bankText").textContent = BANK_TEXT;
+      document.getElementById("qrImg").src =
+        "https://chart.googleapis.com/chart?cht=qr&chs=800x800&chl=" +
+        encodeURIComponent(EXEC_URL);
+    };
+
+    function goOrder(){
+      location.href = EXEC_URL + "?from=landing";
+    }
+    async function copyLink(){
+      await navigator.clipboard.writeText(EXEC_URL);
+      alert("접수 링크가 복사되었습니다.");
+    }
+    async function copyBank(){
+      await navigator.clipboard.writeText(BANK_TEXT);
+      alert("계좌번호가 복사되었습니다.");
+    }
+    function callStore(){
+      location.href = "tel:" + STORE_TEL;
+    }
+    function openQr(){
+      document.getElementById("qrBg").style.display = "flex";
+    }
+    function closeQr(e){
+      const bg = document.getElementById("qrBg");
+      if(!e || e.target === bg) bg.style.display = "none";
+    }
+  </script>
+</body>
+</html>
